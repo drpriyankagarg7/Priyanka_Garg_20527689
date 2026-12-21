@@ -42,3 +42,9 @@
 - Findings: none
 - Outcome: approved and merged
 
+## PR #9 — Phase 8: LangGraph runtime
+- Reviewed: app/runtimes/langgraph_runtime.py, graph.mmd, tests/unit/test_langgraph_runtime.py
+- Checks run: pytest (84/84 pass), interrupt + checkpoint persistence verified
+- Findings: none
+- Outcome: approved and merged
+
