@@ -52,4 +52,10 @@
 - Reviewed: app/runtimes/adk_runtime.py, tests/unit/test_adk_runtime.py
 - Checks run: pytest (90/90 pass), coordinator/gate composition + no-finalize proofs verified
 - Findings: none
-- Outcome: approved and merged 
+- Outcome: approved and merged
+
+## PR #11 — Phase 10: investigate endpoint + Streamlit UI
+- Reviewed: app/api/cases.py, app/runtimes/__init__.py, ui/streamlit_app.py, tests/security/test_investigate.py
+- Checks run: pytest (99/99 pass); optionally uvicorn + streamlit manual smoke
+- Findings: none
+- Outcome: approved and merged
