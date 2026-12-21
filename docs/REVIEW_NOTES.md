@@ -65,3 +65,7 @@
 - Checks run: pytest (120/120 pass), parity assertions verified across runtimes
 - Findings: none
 - Outcome: approved and merged
+
+## PR #13 — Phase 12: docs + traceability
+- Reviewed: docs/ARCHITECTURE.md, docs/FRAMEWORK_COMPARISON.md, README §17
+- Outcome: approved and merged
