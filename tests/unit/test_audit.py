@@ -1,18 +1,27 @@
-"""Audit chain: append-only, hash-linked, tamper-evident."""
+"""Audit chain: append-only, hash-linked, tamper-evident.
+
+Runs on its own throwaway SQLite engine so the tamper test cannot poison
+the shared application test database.
+"""
 
 import inspect
 import json
 
 import pytest
-from sqlalchemy import update
+from sqlalchemy import create_engine, update
+from sqlalchemy.orm import sessionmaker
 
 from app.core import audit
-from app.core.db import AuditEventRow, get_session_factory
+from app.core.db import AuditEventRow, Base
 
 
 @pytest.fixture()
-def session():
-    s = get_session_factory()()
+def session(tmp_path):
+    engine = create_engine(
+        f"sqlite:///{tmp_path}/audit.db", connect_args={"check_same_thread": False}
+    )
+    Base.metadata.create_all(engine)
+    s = sessionmaker(bind=engine)()
     try:
         yield s
     finally:
@@ -60,6 +69,7 @@ def test_audit_module_has_no_update_or_delete():
 
 
 def test_genesis_event_uses_genesis_prev_hash(session):
+    audit.write_event(session, actor="tester", action="t1")
+    session.commit()
     first = session.query(AuditEventRow).order_by(AuditEventRow.seq).first()
-    assert first is not None
     assert first.prev_hash == audit.GENESIS_HASH
