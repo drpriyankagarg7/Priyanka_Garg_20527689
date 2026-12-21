@@ -30,3 +30,9 @@
 - Findings: none
 - Outcome: approved and merged
 
+## PR #7 — Phase 6: shared agent logic + runtime interface
+- Reviewed: app/agents/*, app/runtimes/base.py, tests/unit/test_agents.py
+- Checks run: pytest (67/67 pass), all-fixture route/priority match verified
+- Findings: none
+- Outcome: approved and merged
+
