@@ -58,7 +58,7 @@ Test commands run and the real pytest output
 Known limitations or follow-ups
 Do not merge your own PR. The participant reviews and merges.
 Do not modify `Case_Study_Evaluator_Prompt.md`, `AGENTS.md`, or the case study PDF unless explicitly asked.
-- Do not write `docs/DEVIN_ASSIGNMENT.md`. In `docs/REVIEW_NOTES.md`, fill ONLY block "A. Devin Self-Validation" for the current phase at the end of the phase. Never edit block B (Human Review) or the Human review/Merged columns. Paste real command output only.
+Do not write `docs/DEVIN_ASSIGNMENT.md` or `docs/REVIEW_NOTES.md`. The participant owns those. You may supply a factual summary of your work in the PR description.
 8. Definition of Done (per task)
 [ ] Code follows the layering and rules above
 [ ] No refund/freeze/final-fraud path introduced
