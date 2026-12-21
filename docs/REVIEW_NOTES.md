@@ -36,3 +36,9 @@
 - Findings: none
 - Outcome: approved and merged
 
+## PR #8 — Phase 7: human gate + review endpoint
+- Reviewed: app/core/gate.py, app/api/review.py, tests/security/test_gate.py
+- Checks run: pytest (77/77 pass), double-review 409 + bypass-attempt tests verified
+- Findings: none
+- Outcome: approved and merged
+
