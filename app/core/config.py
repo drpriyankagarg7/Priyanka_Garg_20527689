@@ -7,15 +7,14 @@ deterministic offline "mock" mode required by AGENTS.md section 5.
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+from typing import NamedTuple
 
 from dotenv import load_dotenv
 
 load_dotenv()
 
 
-@dataclass(frozen=True)
-class Settings:
+class Settings(NamedTuple):
     llm_mode: str
     llm_api_key: str
     jwt_secret: str
