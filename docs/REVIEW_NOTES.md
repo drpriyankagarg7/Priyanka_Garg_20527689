@@ -11,3 +11,9 @@
 - Checks: pytest 32/32, audit tamper test, ownership 404s
 - Findings: none
 - Outcome: approved and merged
+
+## PR #4 — Phase 3: read-only evidence tools + allowlist registry
+- Reviewed: app/tools/{_store,_evidence,transaction,device,history,registry,mcp_adapter}.py, tests/unit/test_tools.py, config.py/test_audit.py fixes
+- Checks run: pytest (42/42 pass), forbidden-token grep (clean), unknown-tool rejection verified
+- Findings: none blocking; noted dataclass(frozen) → NamedTuple fix and audit-test DB isolation fix
+- Outcome: approved and merged
