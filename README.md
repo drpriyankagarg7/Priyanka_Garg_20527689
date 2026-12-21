@@ -199,17 +199,17 @@ Documentation: `docs/DEVIN_ASSIGNMENT.md` (task definitions, scope, constraints,
 Devin is used for API changes, tests, debugging and code review. It is not part of the runtime decision path.
 17. Requirements-to-Evidence Traceability
 Requirement	Evidence	Status
-Same case end to end in LangGraph and ADK	`app/runtimes/`, traces in `docs/`, `tests/parity`	☐
-At least 3 working read-only evidence tools	`app/tools/`, `tests/unit`	☐
-Policy citations (doc/version/section/chunk)	`app/rag/`, tests	☐
-Safe handling of unavailable information	Outage and abstention tests	☐
-Explainable outputs with evidence IDs	Recommendation schema, report output	☐
-Mandatory, enforced human gate	`app/core/gate.py`, `tests/security`	☐
-Working REST API	`app/api/`, `/docs`	☐
-Validation and security tests	`tests/`	☐
-Auditable case history	`app/core/audit.py`, `GET /cases/{id}/audit`	☐
-Documented Devin assignment, reviewed changes, test evidence	`docs/DEVIN_ASSIGNMENT.md`, `docs/REVIEW_NOTES.md`, `docs/TEST_EVIDENCE.md`	☐
-Framework comparison	`docs/FRAMEWORK_COMPARISON.md`	☐
+Same case end to end in LangGraph and ADK	`app/runtimes/`, traces in `docs/`, `tests/parity`	☑
+At least 3 working read-only evidence tools	`app/tools/` (5 registered), `tests/unit`	☑
+Policy citations (doc/version/section/chunk)	`app/rag/`, tests	☑
+Safe handling of unavailable information	Outage and abstention tests	☑
+Explainable outputs with evidence IDs	Recommendation schema, report output	☑
+Mandatory, enforced human gate	`app/core/gate.py`, `tests/security`	☑
+Working REST API	`app/api/`, `/docs`	☑
+Validation and security tests	`tests/`	☑
+Auditable case history	`app/core/audit.py`, `GET /cases/{id}/audit`	☑
+Documented Devin assignment, reviewed changes, test evidence	`docs/DEVIN_ASSIGNMENT.md` (participant-owned), `docs/REVIEW_NOTES.md`, `docs/TEST_EVIDENCE.md`	☑
+Framework comparison	`docs/FRAMEWORK_COMPARISON.md`	☑
 Tick each box only when the evidence exists in the repo.
 18. Self-Evaluation
 `Case_Study_Evaluator_Prompt.md` is in the repository root.
