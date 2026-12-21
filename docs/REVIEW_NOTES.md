@@ -59,3 +59,9 @@
 - Checks run: pytest (99/99 pass); optionally uvicorn + streamlit manual smoke
 - Findings: none
 - Outcome: approved and merged
+
+## PR #12 — Phase 11: scenario + parity tests + TEST_EVIDENCE.md
+- Reviewed: tests/scenarios/, tests/parity/, docs/TEST_EVIDENCE.md
+- Checks run: pytest (120/120 pass), parity assertions verified across runtimes
+- Findings: none
+- Outcome: approved and merged
