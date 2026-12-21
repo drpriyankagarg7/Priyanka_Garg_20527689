@@ -17,3 +17,9 @@
 - Checks run: pytest (42/42 pass), forbidden-token grep (clean), unknown-tool rejection verified
 - Findings: none blocking; noted dataclass(frozen) → NamedTuple fix and audit-test DB isolation fix
 - Outcome: approved and merged
+
+## PR #5 — Phase 4: GenAI intake + injection defense
+- Reviewed: app/genai/{llm,schemas,sanitize,intake}.py, tests/unit/test_intake.py
+- Checks run: pytest (51/51 pass), injection + retry/fallback tests verified
+- Findings: none
+- Outcome: approved and merged 
