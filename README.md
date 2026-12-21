@@ -176,6 +176,7 @@ POST	`/cases/{id}/investigate`	analyst / system	Run investigation (`runtime=lang
 GET	`/cases/{id}/audit`	analyst	View audit trail
 POST	`/cases/{id}/review`	analyst	Record approve/reject with rationale (the only way to finalize)
 > Update this table to match the implemented endpoints.
+> Implemented as of Phase 2: `POST /auth/login`, `POST /cases`, `GET /cases/{id}`, `GET /cases`, `GET /cases/{id}/audit`, `GET /health`. `/cases/{id}/investigate` and `/cases/{id}/review` arrive in later phases.
 14. Human Decision Gate
 After investigation, the case status is `PENDING_HUMAN_REVIEW`.
 Only `POST /cases/{id}/review`, called by an authenticated analyst with a non-empty rationale, can move a case to a final status.
