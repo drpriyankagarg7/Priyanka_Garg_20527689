@@ -13,6 +13,7 @@ def test_registry_contains_only_allowlisted_tools():
         "get_device_auth",
         "get_location_evidence",
         "get_dispute_history",
+        "retrieve_policy_passages",
     }
 
 
