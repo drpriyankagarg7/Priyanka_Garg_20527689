@@ -26,9 +26,9 @@ class AllegationCategory(str, Enum):
 class RecommendedRoute(str, Enum):
     """Allowed analyst-review routes.
 
-    Hard rule: this enum must never contain refund, account-freeze, or
-    fraud-confirmed/final-verdict values. The system recommends a route;
-    a human analyst decides.
+    Hard rule (AGENTS.md section 2): this enum must never contain
+    consequential-action or final-verdict values. The system recommends
+    a route; a human analyst decides.
     """
 
     STANDARD_REVIEW = "standard_review"
