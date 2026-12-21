@@ -11,7 +11,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api import auth, cases
+from app.api import auth, cases, review
 from app.core.db import init_db
 
 
@@ -24,6 +24,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="FinTrust Fraud Investigation API", lifespan=lifespan)
 app.include_router(auth.router)
 app.include_router(cases.router)
+app.include_router(review.router)
 
 
 @app.get("/health")
