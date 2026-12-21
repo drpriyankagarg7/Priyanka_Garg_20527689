@@ -48,3 +48,8 @@
 - Findings: none
 - Outcome: approved and merged
 
+## PR #10 — Phase 9: Google ADK runtime
+- Reviewed: app/runtimes/adk_runtime.py, tests/unit/test_adk_runtime.py
+- Checks run: pytest (90/90 pass), coordinator/gate composition + no-finalize proofs verified
+- Findings: none
+- Outcome: approved and merged 
