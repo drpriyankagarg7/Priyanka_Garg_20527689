@@ -129,7 +129,7 @@ class AuditEvent(BaseModel):
     """Append-only, hash-chained audit record."""
 
     event_id: str
-    case_id: str = Field(pattern=CASE_ID_PATTERN)
+    case_id: Optional[str] = Field(default=None, pattern=CASE_ID_PATTERN)
     actor: str
     action: str
     timestamp: datetime
