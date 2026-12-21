@@ -1,0 +1,30 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	intake(intake)
+	evidence(evidence)
+	handle_outage(handle_outage)
+	risk(risk)
+	policy(policy)
+	handle_abstain(handle_abstain)
+	report(report)
+	human_review(human_review<hr/><small><em>__interrupt = before</em></small>)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> intake;
+	evidence -.-> handle_outage;
+	evidence -.-> risk;
+	handle_abstain --> report;
+	handle_outage --> risk;
+	intake --> evidence;
+	policy -.-> handle_abstain;
+	policy -.-> report;
+	report --> human_review;
+	risk --> policy;
+	human_review --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
