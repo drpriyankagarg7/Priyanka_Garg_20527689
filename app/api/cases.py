@@ -27,11 +27,16 @@ from app.core.db import (
 from app.core.models import (
     MAX_TEXT_LENGTH,
     AllegationCategory,
+    Case,
     CaseStatus,
+    Complaint,
     CUSTOMER_ID_PATTERN,
     TRANSACTION_ID_PATTERN,
 )
+from app.core.gate import mark_pending_human_review
 from app.core.security import ROLE_ANALYST, ROLE_CUSTOMER
+from app.runtimes import RUNTIMES, get_runtime
+from app.runtimes.base import InvestigationResult
 from app.api.deps import get_current_user, require_role
 
 router = APIRouter(prefix="/cases", tags=["cases"])
@@ -137,6 +142,53 @@ def get_case(
     )
     session.commit()
     return _to_out(row)
+
+
+@router.post("/{case_id}/investigate", response_model=InvestigationResult)
+def investigate(
+    case_id: str,
+    runtime: str,
+    session: Session = Depends(get_db),
+    user: UserRow = Depends(require_role(ROLE_ANALYST)),
+) -> InvestigationResult:
+    if runtime not in RUNTIMES:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=f"runtime must be one of {RUNTIMES}",
+        )
+    row = session.get(CaseRow, case_id)
+    if row is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="case not found")
+    if row.status not in (CaseStatus.INTAKE.value, CaseStatus.INVESTIGATING.value):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"case is {row.status}; cannot investigate",
+        )
+
+    complaint = Complaint.model_validate(json.loads(row.complaint_json))
+    rt = get_runtime(runtime, session=session)
+    result = rt.investigate(
+        Case(
+            case_id=row.case_id,
+            customer_id=row.customer_id,
+            transaction_id=row.transaction_id,
+            status=CaseStatus(row.status),
+            created_at=row.created_at,
+        ),
+        complaint,
+    )
+    row.status = CaseStatus.INVESTIGATING.value
+    mark_pending_human_review(session, case_id, actor=user.username)
+    row.result_json = json.dumps(result.model_dump(mode="json"), default=str)
+    audit.write_event(
+        session,
+        actor=user.username,
+        action="investigation_completed",
+        case_id=case_id,
+        payload={"runtime": runtime},
+    )
+    session.commit()
+    return result
 
 
 @router.get("/{case_id}/audit")
