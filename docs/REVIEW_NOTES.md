@@ -22,4 +22,11 @@
 - Reviewed: app/genai/{llm,schemas,sanitize,intake}.py, tests/unit/test_intake.py
 - Checks run: pytest (51/51 pass), injection + retry/fallback tests verified
 - Findings: none
-- Outcome: approved and merged 
+- Outcome: approved and merged
+
+## PR #6 — Phase 5: policy RAG with citations and abstention
+- Reviewed: app/rag/{policies/*,index,retriever}.py, registry.py, tests/unit/test_rag.py
+- Checks run: pytest (59/59 pass), abstention + injection-flag tests verified
+- Findings: none
+- Outcome: approved and merged
+
