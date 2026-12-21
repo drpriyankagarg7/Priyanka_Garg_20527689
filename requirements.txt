@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+sqlalchemy
+pyjwt
+passlib[bcrypt]
+pytest
+httpx
+langgraph
+langgraph-checkpoint-sqlite
+google-adk
+streamlit
+scikit-learn
+python-dotenv

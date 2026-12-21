@@ -1,0 +1,354 @@
+{
+  "description": "Synthetic fixtures for the FinTrust fraud-investigation capstone. All customers, transactions, devices and policies are fabricated for training.",
+  "cases": [
+    {
+      "scenario": "unauthorized_payment_reference",
+      "case": {
+        "case_id": "BFS-FRD-1001",
+        "customer_id": "CUST-1024",
+        "transaction_id": "TXN-98765",
+        "status": "intake",
+        "created_at": "2026-01-15T09:30:00Z"
+      },
+      "complaint": {
+        "complaint_id": "CMP-1001",
+        "case_id": "BFS-FRD-1001",
+        "customer_id": "CUST-1024",
+        "transaction_id": "TXN-98765",
+        "allegation_category": "unauthorized",
+        "text": "I did not make this INR 45,000 online card payment. I was in Bengaluru all day and have never used this device.",
+        "customer_reported_location": "Bengaluru",
+        "submitted_at": "2026-01-15T09:30:00Z"
+      },
+      "evidence": [
+        {
+          "source_id": "SRC-TXN-98765",
+          "evidence_type": "transaction",
+          "status": "available",
+          "retrieved_at": "2026-01-15T10:05:00Z",
+          "data": {
+            "transaction_id": "TXN-98765",
+            "amount": 45000,
+            "currency": "INR",
+            "channel": "online_card",
+            "merchant": "SynthMart Online Pvt Ltd",
+            "status": "settled",
+            "timestamp": "2026-01-14T22:41:00Z",
+            "associated_location": "Mumbai"
+          }
+        },
+        {
+          "source_id": "SRC-DEV-98765",
+          "evidence_type": "device_auth",
+          "status": "available",
+          "retrieved_at": "2026-01-15T10:06:00Z",
+          "data": {
+            "device_id": "DEV-SYN-7781",
+            "device_recognized": false,
+            "authentication_status": "unconfirmed",
+            "authentication_method": "otp",
+            "login_events": []
+          }
+        },
+        {
+          "source_id": "SRC-LOC-98765",
+          "evidence_type": "location",
+          "status": "available",
+          "retrieved_at": "2026-01-15T10:06:30Z",
+          "data": {
+            "customer_reported_location": "Bengaluru",
+            "transaction_associated_location": "Mumbai",
+            "contradiction": true
+          }
+        },
+        {
+          "source_id": "SRC-HIST-1024",
+          "evidence_type": "dispute_history",
+          "status": "available",
+          "retrieved_at": "2026-01-15T10:07:00Z",
+          "data": {
+            "customer_id": "CUST-1024",
+            "prior_disputes": 0,
+            "verified_confirmations": []
+          }
+        }
+      ],
+      "policy_citations": [
+        {
+          "document": "FinTrust Card Dispute Handling Policy",
+          "version": "1.3",
+          "section": "Unauthorized Transactions",
+          "chunk_id": "POL-UAT-004",
+          "score": 0.91
+        }
+      ],
+      "expected_recommendation": {
+        "review_priority": "high",
+        "recommended_route": "priority_review",
+        "human_review_required": true,
+        "evidence_ids": ["SRC-TXN-98765", "SRC-DEV-98765", "SRC-LOC-98765", "SRC-HIST-1024"],
+        "missing_evidence": ["authentication_confirmation"],
+        "rationale": "Location contradiction (Bengaluru vs Mumbai), unrecognized device, unconfirmed authentication."
+      }
+    },
+    {
+      "scenario": "duplicate_payment",
+      "case": {
+        "case_id": "BFS-FRD-1002",
+        "customer_id": "CUST-2048",
+        "transaction_id": "TXN-87654",
+        "status": "intake",
+        "created_at": "2026-01-18T11:00:00Z"
+      },
+      "complaint": {
+        "complaint_id": "CMP-1002",
+        "case_id": "BFS-FRD-1002",
+        "customer_id": "CUST-2048",
+        "transaction_id": "TXN-87654",
+        "allegation_category": "duplicate",
+        "text": "I was charged INR 12,500 twice by the same merchant within minutes. I only authorized one payment.",
+        "customer_reported_location": "Pune",
+        "submitted_at": "2026-01-18T11:00:00Z"
+      },
+      "evidence": [
+        {
+          "source_id": "SRC-TXN-87654",
+          "evidence_type": "transaction",
+          "status": "available",
+          "retrieved_at": "2026-01-18T11:20:00Z",
+          "data": {
+            "transaction_id": "TXN-87654",
+            "amount": 12500,
+            "currency": "INR",
+            "channel": "online_card",
+            "merchant": "SynthFlix Streaming Ltd",
+            "status": "settled",
+            "timestamp": "2026-01-17T19:02:00Z",
+            "associated_location": "Pune",
+            "related_transaction_ids": ["TXN-87655"]
+          }
+        },
+        {
+          "source_id": "SRC-DEV-87654",
+          "evidence_type": "device_auth",
+          "status": "available",
+          "retrieved_at": "2026-01-18T11:21:00Z",
+          "data": {
+            "device_id": "DEV-SYN-2204",
+            "device_recognized": true,
+            "authentication_status": "confirmed",
+            "authentication_method": "3ds",
+            "login_events": ["2026-01-17T18:55:00Z"]
+          }
+        },
+        {
+          "source_id": "SRC-LOC-87654",
+          "evidence_type": "location",
+          "status": "available",
+          "retrieved_at": "2026-01-18T11:21:30Z",
+          "data": {
+            "customer_reported_location": "Pune",
+            "transaction_associated_location": "Pune",
+            "contradiction": false
+          }
+        },
+        {
+          "source_id": "SRC-HIST-2048",
+          "evidence_type": "dispute_history",
+          "status": "available",
+          "retrieved_at": "2026-01-18T11:22:00Z",
+          "data": {
+            "customer_id": "CUST-2048",
+            "prior_disputes": 1,
+            "verified_confirmations": ["TXN-87654"]
+          }
+        }
+      ],
+      "policy_citations": [
+        {
+          "document": "FinTrust Card Dispute Handling Policy",
+          "version": "1.3",
+          "section": "Duplicate Charges",
+          "chunk_id": "POL-DUP-002",
+          "score": 0.88
+        }
+      ],
+      "expected_recommendation": {
+        "review_priority": "medium",
+        "recommended_route": "standard_review",
+        "human_review_required": true,
+        "evidence_ids": ["SRC-TXN-87654", "SRC-DEV-87654", "SRC-LOC-87654", "SRC-HIST-2048"],
+        "missing_evidence": [],
+        "rationale": "Two settled charges of identical amount to the same merchant minutes apart; device recognized and authentication confirmed."
+      }
+    },
+    {
+      "scenario": "unauthorized_missing_policy",
+      "case": {
+        "case_id": "BFS-FRD-1003",
+        "customer_id": "CUST-3072",
+        "transaction_id": "TXN-76543",
+        "status": "intake",
+        "created_at": "2026-01-20T14:10:00Z"
+      },
+      "complaint": {
+        "complaint_id": "CMP-1003",
+        "case_id": "BFS-FRD-1003",
+        "customer_id": "CUST-3072",
+        "transaction_id": "TXN-76543",
+        "allegation_category": "unauthorized",
+        "text": "A INR 30,000 transfer appeared on my account that I never made.",
+        "customer_reported_location": "Chennai",
+        "submitted_at": "2026-01-20T14:10:00Z"
+      },
+      "evidence": [
+        {
+          "source_id": "SRC-TXN-76543",
+          "evidence_type": "transaction",
+          "status": "available",
+          "retrieved_at": "2026-01-20T14:30:00Z",
+          "data": {
+            "transaction_id": "TXN-76543",
+            "amount": 30000,
+            "currency": "INR",
+            "channel": "digital_transfer",
+            "merchant": "SynthPay Beneficiary 88",
+            "status": "settled",
+            "timestamp": "2026-01-20T03:15:00Z",
+            "associated_location": "Chennai"
+          }
+        },
+        {
+          "source_id": "SRC-DEV-76543",
+          "evidence_type": "device_auth",
+          "status": "available",
+          "retrieved_at": "2026-01-20T14:31:00Z",
+          "data": {
+            "device_id": "DEV-SYN-9910",
+            "device_recognized": true,
+            "authentication_status": "confirmed",
+            "authentication_method": "otp",
+            "login_events": ["2026-01-20T03:10:00Z"]
+          }
+        },
+        {
+          "source_id": "SRC-LOC-76543",
+          "evidence_type": "location",
+          "status": "available",
+          "retrieved_at": "2026-01-20T14:31:30Z",
+          "data": {
+            "customer_reported_location": "Chennai",
+            "transaction_associated_location": "Chennai",
+            "contradiction": false
+          }
+        },
+        {
+          "source_id": "SRC-HIST-3072",
+          "evidence_type": "dispute_history",
+          "status": "available",
+          "retrieved_at": "2026-01-20T14:32:00Z",
+          "data": {
+            "customer_id": "CUST-3072",
+            "prior_disputes": 0,
+            "verified_confirmations": []
+          }
+        }
+      ],
+      "policy_citations": [],
+      "expected_recommendation": {
+        "review_priority": "medium",
+        "recommended_route": "request_more_evidence",
+        "human_review_required": true,
+        "evidence_ids": ["SRC-TXN-76543", "SRC-DEV-76543", "SRC-LOC-76543", "SRC-HIST-3072"],
+        "missing_evidence": ["policy_passage:unauthorized_transactions"],
+        "rationale": "Policy retrieval abstained: no passage available for the applicable policy section. Evidence is incomplete; analyst review required."
+      }
+    },
+    {
+      "scenario": "tool_outage",
+      "case": {
+        "case_id": "BFS-FRD-1004",
+        "customer_id": "CUST-4096",
+        "transaction_id": "TXN-65432",
+        "status": "intake",
+        "created_at": "2026-01-22T08:45:00Z"
+      },
+      "complaint": {
+        "complaint_id": "CMP-1004",
+        "case_id": "BFS-FRD-1004",
+        "customer_id": "CUST-4096",
+        "transaction_id": "TXN-65432",
+        "allegation_category": "suspicious",
+        "text": "I do not recognize a INR 8,750 card payment on my statement.",
+        "customer_reported_location": "Hyderabad",
+        "submitted_at": "2026-01-22T08:45:00Z"
+      },
+      "evidence": [
+        {
+          "source_id": "SRC-TXN-65432",
+          "evidence_type": "transaction",
+          "status": "available",
+          "retrieved_at": "2026-01-22T09:00:00Z",
+          "data": {
+            "transaction_id": "TXN-65432",
+            "amount": 8750,
+            "currency": "INR",
+            "channel": "online_card",
+            "merchant": "SynthFuel Station 12",
+            "status": "settled",
+            "timestamp": "2026-01-21T17:40:00Z",
+            "associated_location": "Hyderabad"
+          }
+        },
+        {
+          "source_id": "SRC-DEV-65432",
+          "evidence_type": "device_auth",
+          "status": "unavailable",
+          "retrieved_at": null,
+          "data": {
+            "error": "device_auth tool timed out",
+            "unavailable": true
+          }
+        },
+        {
+          "source_id": "SRC-LOC-65432",
+          "evidence_type": "location",
+          "status": "available",
+          "retrieved_at": "2026-01-22T09:01:00Z",
+          "data": {
+            "customer_reported_location": "Hyderabad",
+            "transaction_associated_location": "Hyderabad",
+            "contradiction": false
+          }
+        },
+        {
+          "source_id": "SRC-HIST-4096",
+          "evidence_type": "dispute_history",
+          "status": "unavailable",
+          "retrieved_at": null,
+          "data": {
+            "error": "dispute_history tool timed out",
+            "unavailable": true
+          }
+        }
+      ],
+      "policy_citations": [
+        {
+          "document": "FinTrust Card Dispute Handling Policy",
+          "version": "1.3",
+          "section": "Suspicious Activity Review",
+          "chunk_id": "POL-SUS-007",
+          "score": 0.74
+        }
+      ],
+      "expected_recommendation": {
+        "review_priority": "high",
+        "recommended_route": "request_more_evidence",
+        "human_review_required": true,
+        "evidence_ids": ["SRC-TXN-65432", "SRC-LOC-65432"],
+        "missing_evidence": ["device_auth:SRC-DEV-65432", "dispute_history:SRC-HIST-4096"],
+        "rationale": "Device and dispute-history evidence unavailable due to tool outage; carried forward as missing evidence."
+      }
+    }
+  ]
+}
