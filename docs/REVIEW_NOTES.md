@@ -69,3 +69,8 @@
 ## PR #13 — Phase 12: docs + traceability
 - Reviewed: docs/ARCHITECTURE.md, docs/FRAMEWORK_COMPARISON.md, README §17
 - Outcome: approved and merged
+
+## PR #16 — Fix: HTTPBearer scheme for Swagger auth
+- Reviewed: app/api/deps.py
+- Checks run: pytest (120/120 pass), /docs Authorize flow verified
+- Outcome: approved and merged
