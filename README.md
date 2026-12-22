@@ -1,8 +1,8 @@
 FinTrust Bank: AI-Powered Banking Fraud Investigation and Dispute Resolution
 > **TRAINING USE ONLY. SYNTHETIC DATA.** FinTrust Bank is fictional. All customers, transactions, devices, policies and cases in this repository are fabricated for training. No real customer data or real secrets may be committed.
-Participant: `<First Name> <Last Name>`
+Participant: `Priyanka Garg`
 Programme: Unified BFS Capstone (GenAI + Agentic AI + Devin AI)
-Repository status: `In progress` (update as phases complete)
+Repository status: `Completed`
 ---
 1. Problem Statement
 FinTrust Bank receives card-payment and digital-transfer disputes. Investigators must reconcile each complaint against transaction details, device signals, customer history and banking policies. Manual review is slow and the evidence is fragmented across systems.
