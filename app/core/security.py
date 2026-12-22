@@ -5,6 +5,7 @@ Roles are fixed by AGENTS.md section 6: customer, analyst, admin.
 
 from __future__ import annotations
 
+import secrets as _secrets
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
@@ -19,6 +20,22 @@ ROLE_ADMIN = "admin"
 ROLES = {ROLE_CUSTOMER, ROLE_ANALYST, ROLE_ADMIN}
 
 _pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+# When JWT_SECRET is unset (e.g. a copied .env.example), a random per-process
+# secret keeps local runs working. It is never persisted; tokens are only
+# valid for the life of the process. Set JWT_SECRET for anything real.
+_ephemeral_secret: Optional[str] = None
+
+
+def _effective_secret() -> str:
+    global _ephemeral_secret
+    secret = get_settings().jwt_secret
+    if secret:
+        return secret
+    if _ephemeral_secret is None:
+        _ephemeral_secret = _secrets.token_hex(32)
+        print("WARNING: JWT_SECRET not set; using an ephemeral dev secret")
+    return _ephemeral_secret
 
 
 def hash_password(plain: str) -> str:
@@ -36,8 +53,7 @@ def create_access_token(
     expires_minutes: Optional[int] = None,
 ) -> str:
     settings = get_settings()
-    if not settings.jwt_secret:
-        raise RuntimeError("JWT_SECRET is not configured")
+    secret = _effective_secret()
     if role not in ROLES:
         raise ValueError(f"unknown role: {role}")
     now = datetime.now(timezone.utc)
@@ -50,13 +66,13 @@ def create_access_token(
     }
     if customer_id:
         payload["customer_id"] = customer_id
-    return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
+    return jwt.encode(payload, secret, algorithm=settings.jwt_algorithm)
 
 
 def decode_token(token: str) -> dict[str, Any]:
     settings = get_settings()
     return jwt.decode(
         token,
-        settings.jwt_secret,
+        _effective_secret(),
         algorithms=[settings.jwt_algorithm],
     )

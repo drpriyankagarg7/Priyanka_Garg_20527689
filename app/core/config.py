@@ -23,12 +23,17 @@ class Settings(NamedTuple):
     jwt_expire_minutes: int
 
 
+def _env(name: str, default: str = "") -> str:
+    """Empty env values (e.g. a copied .env.example) fall back to default."""
+    return os.getenv(name) or default
+
+
 def get_settings() -> Settings:
     return Settings(
-        llm_mode=os.getenv("LLM_MODE", "mock"),
-        llm_api_key=os.getenv("LLM_API_KEY", ""),
-        jwt_secret=os.getenv("JWT_SECRET", ""),
-        database_url=os.getenv("DATABASE_URL", "sqlite:///./fintrust.db"),
-        jwt_algorithm=os.getenv("JWT_ALGORITHM", "HS256"),
-        jwt_expire_minutes=int(os.getenv("JWT_EXPIRE_MINUTES", "60")),
+        llm_mode=_env("LLM_MODE", "mock"),
+        llm_api_key=_env("LLM_API_KEY"),
+        jwt_secret=_env("JWT_SECRET"),
+        database_url=_env("DATABASE_URL", "sqlite:///./fintrust.db"),
+        jwt_algorithm=_env("JWT_ALGORITHM", "HS256"),
+        jwt_expire_minutes=int(_env("JWT_EXPIRE_MINUTES", "60")),
     )
